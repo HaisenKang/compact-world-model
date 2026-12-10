@@ -4,7 +4,7 @@
              K tokens varied at d = 16, orange = d numbers varied at K = 64 (mean ± SE over the pooled test seeds);
              thin lines = the separable law fit along each arm over the measured range (a task with points excluded
              in paper_star_law_excl.json uses that fit and draws the excluded points as rings); grey dashed line and
-             band = the patch model (98,304 numbers per frame, mean ± SE); black diamond = the shape of the main tables.
+             band = JEPA-WM (98,304 numbers per frame, mean ± SE); black diamond = the shape of the main tables.
   fig_main   planning success of the main models per task (dot ± SE), the numbers of tab:main.
   fig_comp   the same for the compression baselines (Perceiver, CLS token, CompACT; ours at the code cost on Wall),
              the numbers of tab:compressors.

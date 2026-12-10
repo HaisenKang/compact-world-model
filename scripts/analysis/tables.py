@@ -146,7 +146,7 @@ def build():
     rows += [[diff_label(a, b)] + [fmt_delta(dd[t]) for t in TASKS] for a, b in RECIPE_DIFFS for dd in [deltas(a, b)]]
     rr = rates("one-stage, continued")
     rows.append(["One-stage, continued (reference)"] + [fmt_rate(rr[t]) for t in TASKS])
-    tabs.append(("Recipe only (no continuation): the one-stage model against the two-stage code and the patch model "
+    tabs.append(("Recipe only (no continuation): the one-stage model against the two-stage code and JEPA-WM "
                  "trained the same way. Success (%) and paired differences (points).",
                  "tab:onestage", ["Model / comparison"] + th, rows))
 
@@ -190,7 +190,7 @@ def build():
         rows.append([f"{k} x {d}", f"{k * d:,}", f"{98304 / (k * d):,.0f}×"] + cells)
     data["star"] = star
     tabs.append(("Code shape sweep (K tokens x d numbers per frame): success (%) and, in parentheses, the paired "
-                 "difference to the patch model (98,304 numbers per frame).",
+                 "difference to JEPA-WM (98,304 numbers per frame).",
                  "tab:star", ["K x d", "Numbers", "Compression"] + th, rows))
 
     for name, tag in (("paper_star_law.json", "all points"), ("paper_star_law_excl.json", "PushT 64 x 32 excluded")):

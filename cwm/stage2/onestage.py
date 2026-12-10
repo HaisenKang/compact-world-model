@@ -12,7 +12,7 @@ import torch.nn as nn
 from cwm.stage1.model import Compressor, Decoder, Stage1Config
 from cwm.stage2.model import build_world_model, to_grid
 
-WIDTH = 384            # token width of the predictor's input and output (that of the patch model)
+WIDTH = 384            # token width of the predictor's input and output (that of JEPA-WM)
 N_PATCH, FEAT = 256, 384
 
 

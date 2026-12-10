@@ -169,7 +169,7 @@ M["one-stage, continued"] = {"pusht": runs("eval_os_pusht_k64d16_s2ft"), "wall":
                              "point_maze": runs("eval_os_point_maze_k16d4_s2ft_fixcam")}
 
 SECTIONS = [
-    ("1. Headline: our code vs the patch model (JEPA-WM architecture) and DINO-WM, same recipe + continuation",
+    ("1. Headline: our code vs JEPA-WM and DINO-WM, same recipe + continuation",
      [("ours", "patch"), ("ours", "DINO-WM"), ("patch", "DINO-WM"), ("ours, recipe", "patch, recipe"),
       ("ours, recipe", "DINO-WM, recipe"), ("ours", "released JEPA-WM"), ("ours", "released DINO-WM")]),
     ("2. Compression baselines: Perceiver at our budget (PointMaze 16x4, Wall 64x8, PushT 64x16), CLS token (384 "
@@ -180,7 +180,7 @@ SECTIONS = [
     ("3. Stage 1 objective: reconstruction only vs reconstruction + distance matching (ours)",
      [("reconstruction only (B0)", "ours")]),
     ("4. One-stage model (forecast-driven bottleneck; trained on the recipe only, no continuation) vs the two-stage "
-     "code and the patch model under the same recipe (fair), then vs the continued models (reference only)",
+     "code and JEPA-WM under the same recipe (fair), then vs the continued models (reference only)",
      [("one-stage", "ours, recipe"), ("one-stage", "patch, recipe"), ("one-stage, continued", "ours"),
       ("one-stage, continued", "patch"), ("one-stage", "ours"), ("one-stage", "patch")]),
 ]
@@ -195,7 +195,7 @@ def main():
             for task in TASKS:
                 show(f"{task}: {a} - {b}", M[a][task], M[b][task])
 
-    print("# 5. Star sweep (K at d=16, d at K=64): rate, and difference to the patch model and to 64x16")
+    print("# 5. Star sweep (K at d=16, d at K=64): rate, and difference to JEPA-WM and to 64x16")
     rows = []
     for task in TASKS:
         for k, d in STAR_SHAPES:
